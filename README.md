@@ -1,6 +1,6 @@
 # tool-loop-agent
 
-A minimal [AI SDK](https://sdk.vercel.ai) `ToolLoopAgent` exposedthrough a CLI supporting to demonstrate Raindrop integration.
+A minimal [AI SDK](https://sdk.vercel.ai) `ToolLoopAgent` exposed through a CLI supporting to demonstrate Raindrop integration.
 
 ## Quickstart
 
