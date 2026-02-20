@@ -5,6 +5,8 @@
   "scripts": {
     "generate": "tsx --env-file=.env index.ts generate",
     "stream": "tsx --env-file=.env index.ts stream",
+    "codeagent-generate": "tsx --env-file=.env codeagent.ts generate",
+    "codeagent-stream": "tsx --env-file=.env codeagent.ts stream",
     "typecheck": "tsc"
   },
   "dependencies": {

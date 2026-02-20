@@ -42,3 +42,21 @@ Streaming (prints tokens as they arrive):
 ```bash
 yarn stream "What is 123 * 456?"
 ```
+
+### Typing
+
+`raindrop.wrap(ai)` changes the `ToolLoopAgent` method signatures to accept top-level `metadata`, so typing against `ai.ToolLoopAgent` can cause TypeScript errors.
+If you define your own agent type, wrap the AI SDK type with `AgentWithMetadata` so `metadata` is still accepted on `generate()` and `stream()`:
+See `codeagent.ts` for a full example. To run it:
+
+Blocking (waits for the full response):
+
+```bash
+yarn codeagent-generate "What is the weather in Tokyo?"
+```
+
+Streaming (prints tokens as they arrive):
+
+```bash
+yarn codeagent-generate "What is 123 * 456?"
+```

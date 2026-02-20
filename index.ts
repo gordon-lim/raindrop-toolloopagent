@@ -49,15 +49,15 @@ const raindrop = createRaindropAISDK({
 const wrapped = raindrop.wrap(ai);
 
 // Explicit typing helps TS accept `metadata` on wrapped agent methods.
-const ToolLoopAgent: new (
-  ...args: ConstructorParameters<typeof ai.ToolLoopAgent>
-) => AgentWithMetadata<InstanceType<typeof ai.ToolLoopAgent>> = wrapped.ToolLoopAgent;
+// const ToolLoopAgent: new (
+//   ...args: ConstructorParameters<typeof ai.ToolLoopAgent>
+// ) => AgentWithMetadata<InstanceType<typeof ai.ToolLoopAgent>> = wrapped.ToolLoopAgent;
 
 // ---------------------------------------------------------------------------
 // Agent setup
 // ---------------------------------------------------------------------------
 
-const agent = new ToolLoopAgent({
+const agent = new wrapped.ToolLoopAgent({
   model: anthropic("claude-sonnet-4-5"),
   instructions: "You are a helpful assistant.",
   tools: {
@@ -77,7 +77,7 @@ if (command === "generate") {
   // =========================================================================
   // GENERATE
   // =========================================================================
-  const result = await agent.generate({ prompt, metadata: eventMetadata({userId: "1234567890", eventName: "toolloopagent.generate", convoId: randomUUID()}) });
+  const result = await agent.generate({ prompt, metadata: eventMetadata({userId: "1234567890", eventName: "toolloopagent.stream", convoId: randomUUID()}) });
   console.log(result.text);
 } else if (command === "stream") {
   // =========================================================================
